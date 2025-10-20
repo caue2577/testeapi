@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consumindo API Flask</title>
+    <style>
+        body { font-family: sans-serif; margin: 20px; }
+        #mensagem {
+            margin-top: 20px;
+            padding: 15px;
+            border: 1px solid #ccc;
+            background-color: #f9f9f9;
+            font-size: 1.2em;
+        }
+        button {
+            padding: 10px 15px;
+            font-size: 1em;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <h1>Consumindo API Flask com JavaScript</h1>
+
+    <button id="btnBuscarMensagem">Buscar Mensagem da API</button>
+
+    <div id="mensagem">
+        Aguardando mensagem da API...
+    </div>
+
+    <script>
+        // URL da sua API Flask
+        const API_URL = 'http://127.0.0.1:5000/api/hello';
+
+        // Elemento onde a mensagem será exibida
+        const mensagemDiv = document.getElementById('mensagem');
+        const btnBuscar = document.getElementById('btnBuscarMensagem');
+
+        // Função assíncrona para buscar dados da API
+        async function buscarMensagem() {
+            try {
+                // Faz uma requisição GET para a API
+                const response = await fetch(API_URL);
+
+                // Verifica se a requisição foi bem-sucedida (status 200 OK)
+                if (!response.ok) {
+                    throw new Error(`Erro HTTP! Status: ${response.status}`);
+                }
+
+                // Converte a resposta para JSON
+                const data = await response.json();
+
+                // Exibe a mensagem recebida no HTML
+                mensagemDiv.textContent = `Mensagem da API: "${data.message}"`;
+                mensagemDiv.style.backgroundColor = '#e6ffe6'; // Cor para sucesso
+
+            } catch (error) {
+                // Em caso de erro, exibe a mensagem de erro
+                console.error('Ocorreu um erro ao buscar a mensagem da API:', error);
+                mensagemDiv.textContent = `Erro ao carregar a mensagem: ${error.message}`;
+                mensagemDiv.style.backgroundColor = '#ffe6e6'; // Cor para erro
+            }
+        }
+
+        // Adiciona um listener para o clique do botão
+        btnBuscar.addEventListener('click', buscarMensagem);
+
+        // Opcional: buscar a mensagem automaticamente ao carregar a página
+        // buscarMensagem();
+    </script>
+</body>
+</html>
